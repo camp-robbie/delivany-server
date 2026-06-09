@@ -1,5 +1,12 @@
 public class OrderService {
-    public void order(Customer customer, Store store, int quantity, DeliveryAgent agent) {
+
+    private final DeliveryAgent agent; // 생성자를 통해 의존성을 주입!
+
+    public OrderService(DeliveryAgent agent) {
+        this.agent = agent;
+    }
+
+    public void order(Customer customer, Store store, int quantity) {
         // 객체의 협력
         store.reduceStock(quantity);
 
