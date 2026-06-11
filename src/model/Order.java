@@ -1,3 +1,5 @@
+package model;
+
 public class Order {
     private final Customer customer;
     private final Store store;

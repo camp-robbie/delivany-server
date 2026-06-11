@@ -1,3 +1,8 @@
+import context.DeliveryContext;
+import model.Customer;
+import model.Store;
+import service.OrderService;
+
 public class Main {
     public static void main(String[] args) {
         Customer customer = new Customer("고객님", 100000);

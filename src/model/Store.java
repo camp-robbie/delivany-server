@@ -1,3 +1,5 @@
+package model;
+
 // 일꾼
 public class Store {
     private final String name;

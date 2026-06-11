@@ -1,3 +1,7 @@
+package agent;
+
+import model.Order;
+
 public class Rider implements DeliveryAgent{
     @Override
     public void deliver(Order order) {

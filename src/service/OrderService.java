@@ -1,3 +1,10 @@
+package service;
+
+import agent.DeliveryAgent;
+import model.Customer;
+import model.Order;
+import model.Store;
+
 public class OrderService {
 
     private final DeliveryAgent agent; // 생성자를 통해 의존성을 주입!
