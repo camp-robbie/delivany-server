@@ -27,4 +27,8 @@ public class Order {
     public static Order standard(Customer customer, Store store, int quantity) {
         return new Order(customer, store, quantity, false);
     }
+
+    public Money totalPrice() {
+        return store.priceOf(this.quantity);
+    }
 }

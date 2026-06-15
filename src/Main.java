@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
-        Customer customer = new Customer("고객님", new Money(100000), new ArrayList<>());
+        Customer customer = new Customer("고객님", new Money(100000));
 
         Store bbq = new Store("BBQ", 10, new Money(25000));
         OrderService urban = DeliveryContext.urbanCenter(new Motorcycle());
