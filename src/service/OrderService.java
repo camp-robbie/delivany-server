@@ -2,6 +2,7 @@ package service;
 
 import agent.DeliveryAgent;
 import model.Customer;
+import model.Money;
 import model.Order;
 import model.Store;
 
@@ -17,7 +18,7 @@ public class OrderService {
         // 객체의 협력
         store.reduceStock(quantity);
 
-        int total = store.priceOf(quantity);
+        Money total = store.priceOf(quantity);
         customer.pay(total);
 
         // 이후 주문 및 배송 등 200줄

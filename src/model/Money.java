@@ -1,0 +1,39 @@
+package model;
+
+public final class Money {
+    private final long amount;
+
+    public Money(long amount) {
+        if (amount < 0) throw new IllegalArgumentException("금액은 0 이상");
+        this.amount = amount;
+    }
+
+    public long amount() { return amount; }
+
+    public Money add(Money other) {
+        return new Money(this.amount + other.amount);
+    }
+
+    public Money minus(Money other) {
+        if (this.amount < other.amount) {
+            throw new IllegalStateException("잔액 부족");
+        }
+        return new Money(this.amount - other.amount);
+    }
+
+    public boolean isLessThan(Money other) {
+        return this.amount < other.amount;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Money other)) return false;
+        return amount == other.amount;
+    }
+
+    @Override
+    public int hashCode() {
+        return Long.hashCode(amount);
+    }
+}

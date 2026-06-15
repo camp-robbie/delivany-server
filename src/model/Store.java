@@ -4,9 +4,9 @@ package model;
 public class Store {
     private final String name;
     private int stock;
-    private final int pricePerItem;
+    private final Money pricePerItem;
 
-    public Store(String name, int stock, int pricePerItem) {
+    public Store(String name, int stock, Money pricePerItem) {
         if (stock < 0) {
             throw new IllegalArgumentException("초기 재고는 0 이상이어야 합니다.");
         }
@@ -25,8 +25,8 @@ public class Store {
     }
 
     // 주문 총 금액 계산
-    public int priceOf(int quantity) {
-        return this.pricePerItem * quantity;
+    public Money priceOf(int quantity) {
+        return new Money(pricePerItem.amount() * quantity);
     }
 
 }

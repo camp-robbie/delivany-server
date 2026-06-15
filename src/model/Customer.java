@@ -2,18 +2,15 @@ package model;
 
 public class Customer {
     private String name;
-    private int money;
+    private Money money;
 
-    public Customer(String name, int money) {
+    public Customer(String name, Money money) {
         this.name = name;
         this.money = money;
     }
 
     // 결제, 지갑 관리
-    public void pay(int amount) {
-        if (money < amount) {
-            throw new IllegalArgumentException("잔액이 부족하다.");
-        }
-        money -= amount;
+    public void pay(Money amount) {
+        this.money = this.money.minus(amount);   // 새 Money 객체로 교체
     }
 }
