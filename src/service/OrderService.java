@@ -22,7 +22,7 @@ public class OrderService {
         customer.pay(total);
 
         // 이후 주문 및 배송 등 200줄
-        Order order = new Order(customer, store, quantity);
+        Order order =  Order.standard(customer, store, quantity);
         agent.deliver(order); // 배달해줘
     }
 }

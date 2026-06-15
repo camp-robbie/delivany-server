@@ -2,13 +2,28 @@ package model;
 
 public final class Money {
     private final long amount;
+    private static final Money ZERO = new Money(0);
 
     public Money(long amount) {
         if (amount < 0) throw new IllegalArgumentException("금액은 0 이상");
         this.amount = amount;
     }
 
-    public long amount() { return amount; }
+    public long amount() {
+        return amount;
+    }
+
+    public static Money of(long amount) {
+        return new Money(amount);
+    }
+
+    public static Money won(long amount) {
+        return new Money(amount);
+    }
+
+    public static Money zero() {
+        return ZERO;
+    }
 
     public Money add(Money other) {
         return new Money(this.amount + other.amount);

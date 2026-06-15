@@ -15,6 +15,14 @@ public class Store {
         this.pricePerItem = pricePerItem;
     }
 
+    public static Store of(String name, int initialStock, Money pricePerItem) {
+        return new Store(name, initialStock, pricePerItem);
+    }
+
+    public static Store empty(String name, Money pricePerItem) {
+        return new Store(name, 0, pricePerItem);    // 재고 0으로 시작
+    }
+
     // 재고 차감
     public void reduceStock(int quantity) {
         // 재고가 0아래로 떨어지는 상황까지 검증하는 책임
