@@ -1,10 +1,12 @@
 package service;
 
 import agent.DeliveryAgent;
-import model.Customer;
-import model.Money;
-import model.Order;
-import model.Store;
+import agent.Rider;
+import model.*;
+import vehicle.Motorcycle;
+
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class OrderService {
 
@@ -22,7 +24,7 @@ public class OrderService {
         customer.pay(total);
 
         // 이후 주문 및 배송 등 200줄
-        Order order =  Order.standard(customer, store, quantity);
+        Order order =  Order.standard(customer, store, quantity, List.of(new Item("전자제품", 10000L)),new Rider("김", new Motorcycle()), LocalDateTime.now());
         agent.deliver(order); // 배달해줘
     }
 }
