@@ -36,6 +36,13 @@ public final class Money {
         return new Money(this.amount - other.amount);
     }
 
+    public Money multiply(double rate) {
+        if (rate < 0) {
+            throw new IllegalArgumentException("비율은 0 이상이어야 합니다");
+        }
+        return new Money(Math.round(this.amount * rate));
+    }
+
     public boolean isLessThan(Money other) {
         return this.amount < other.amount;
     }

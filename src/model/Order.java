@@ -1,5 +1,10 @@
 package model;
 
+import agent.Rider;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class Order {
@@ -15,7 +20,11 @@ public class Order {
 
     private OrderStatus status;
 
-    private Order(Customer customer, Store store, int quantity, boolean express) {
+    private final List<Item> items;
+    private final Rider rider;
+    private final LocalDateTime placedAt;
+
+    private Order(Customer customer, Store store, int quantity, boolean express, List<Item> items, Rider rider, LocalDateTime placedAt) {
         if (customer == null || store == null) {
             throw new IllegalArgumentException("주문에는 고객과 가게가 필요합니다");
         }
@@ -28,14 +37,38 @@ public class Order {
         this.quantity = quantity;
         this.express = express;
         this.status = OrderStatus.RECEIVED;
+        this.items = items;
+        this.rider = rider;
+        this.placedAt = placedAt;
     }
 
-    public static Order express(Customer customer, Store store, int quantity) {
-        return new Order(customer, store, quantity, true);
+    public static Order express(Customer customer, Store store, int quantity, List<Item> items, Rider rider, LocalDateTime placedAt) {
+        return new Order(customer, store, quantity, true, items, rider, placedAt);
     }
 
-    public static Order standard(Customer customer, Store store, int quantity) {
-        return new Order(customer, store, quantity, false);
+    public static Order standard(Customer customer, Store store, int quantity, List<Item> items, Rider rider, LocalDateTime placedAt) {
+        return new Order(customer, store, quantity, false, items, rider, placedAt);
+    }
+
+    public List<Item> items() {
+        return List.copyOf(items);
+    }
+
+    public LocalDateTime placedAt() {
+        return placedAt;
+    }
+
+    public Rider rider() {
+        return rider;
+    }
+
+    // 대표 카테고리: 첫 상품의 카테고리를 쓴다
+    public String category() {
+        return items.isEmpty() ? null : items.get(0).category();
+    }
+
+    public boolean isToday() {
+        return placedAt.toLocalDate().equals(LocalDate.now());
     }
 
     public void advance() {
